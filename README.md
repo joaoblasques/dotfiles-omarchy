@@ -1,32 +1,36 @@
-# zsh-aliases
+# dotfiles-omarchy
 
-About 50 zsh aliases and helper functions for Omarchy (Linux, Wayland). They also work on macOS: one `clip` alias picks `wl-copy` or `pbcopy`.
+Public dotfiles for an Omarchy (Linux, Wayland) laptop. Each file is commented, and no secrets are in here.
 
-Every alias has a comment that says why it exists. No name shadows an Omarchy default.
+For now the repo has one thing: about 50 zsh aliases and helper functions. They also work on macOS, because one `clip` alias picks `wl-copy` or `pbcopy`.
 
 ## Use it
 
 ```zsh
-git clone https://github.com/joaoblasques/zsh-aliases ~/.config/zsh-aliases
-echo 'source ~/.config/zsh-aliases/aliases.zsh' >> ~/.zshrc
+git clone https://github.com/joaoblasques/dotfiles-omarchy ~/Dev/dotfiles-omarchy
+~/Dev/dotfiles-omarchy/install.sh
+echo 'source ~/.config/zsh/aliases.zsh' >> ~/.zshrc
 ```
 
-Needs `eza`, `rg`, `fd` and `fzf` for the listing, search and `cdf` aliases. The Linux-only aliases (`del`, `update`) turn on only when `gio` or `omarchy-update` exist.
+`install.sh` links the files into `$HOME`. The repo is the source of truth, so edit the files here. The aliases need `eza`, `rg`, `fd` and `fzf`. The Linux-only ones (`del`, `update`) turn on only when `gio` or `omarchy-update` exist.
 
-## Groups
+## What is in it
 
-clipboard, navigation, listing, search, files, dates and stamps, git, system, small tools, typo fixes. Run `als <word>` to search the aliases.
+| Path | What |
+|---|---|
+| `zsh/aliases.zsh` | The aliases. Run `als <word>` to search them. |
+| `zsh/usage.sh` | Counts how often you typed each alias, from your atuin history. Needs `atuin` and `rg`. |
+| `install.sh` | Links files into `$HOME` and turns on the secret-scan hook. |
+| `.githooks/pre-commit` | Runs gitleaks on every commit. Needs `gitleaks`. |
 
-## Do I use them?
+## Rule for new files
 
-`usage.sh` counts how often each alias appears in your atuin shell history, most used first. Needs `atuin` and `rg`.
+Nothing goes in without a check for secrets, personal paths and device IDs. The private part of my setup lives in a separate private repo.
 
 ## Credit
 
-The idea comes from Chris Wiggins' public aliases ([chrishwiggins/mise](https://github.com/chrishwiggins/mise)). His file is tcsh and macOS-only and has no license, so I copied none of it. I took the ideas (date stamps, clipboard helpers, typo fixes) and wrote my own.
+The idea for the aliases comes from Chris Wiggins' public aliases ([chrishwiggins/mise](https://github.com/chrishwiggins/mise)). His file is tcsh and macOS-only and has no license, so I copied none of it. I took the ideas (date stamps, clipboard helpers, typo fixes) and wrote my own.
 
 ## License
 
 MIT. See `LICENSE`.
-
-The live copy of this file sits in my dotfiles. `sync.sh` copies it here.
