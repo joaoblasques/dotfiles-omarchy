@@ -1,3 +1,5 @@
+> **Moved.** This repo is frozen. Active dotfiles now live in a private repo.
+
 # dotfiles-omarchy
 
 Public dotfiles for an Omarchy (Linux, Wayland) laptop. Each file is commented, and no secrets are in here.
